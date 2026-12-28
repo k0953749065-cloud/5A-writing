@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在失敗中成長｜AI提問小幫手</title>
+<style>
+:root{
+  --ink:#293447;--muted:#64748b;--paper:#fffdf8;--line:#e8e2d8;
+  --pink:#f7dce2;--pink-dark:#b94e69;--blue:#dcecff;--blue-dark:#3269a8;
+  --green:#e0f1df;--green-dark:#3d8050;--purple:#ece3f8;--purple-dark:#7652a4;
+  --gold:#fff0c9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+header{padding:32px 18px 28px;text-align:center;background:linear-gradient(135deg,#fff1e7,#fce8ef 55%,#eaf3ff);border-bottom:1px solid #eadfe0}
+header .eyebrow{font-size:14px;font-weight:800;letter-spacing:.12em;color:#8b6870}
+h1{font-size:clamp(28px,5vw,44px);margin:5px 0;color:#263957}
+header p{margin:6px auto 0;max-width:680px;color:#5d6878}
+main{max-width:1000px;margin:24px auto;padding:0 16px 48px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+.tip{font-size:14px;color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.copy-all{border:0;background:#334b70;color:white;padding:10px 16px;border-radius:12px;font-weight:700;box-shadow:0 3px 0 #203653}
+.copy-all:hover{background:#243d62}
+.section{background:white;border:1px solid var(--line);border-radius:18px;margin:18px 0;overflow:hidden;box-shadow:0 5px 18px #2436530b}
+.section-head{display:flex;gap:14px;align-items:center;padding:16px 20px}
+.section-head .num{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#fff;font-size:22px;font-weight:900}
+.section-head h2{font-size:21px;margin:0}
+.section-head p{margin:2px 0 0;font-size:14px;color:#536174}
+.s1 .section-head{background:var(--pink)}.s1 .num{color:var(--pink-dark)}
+.s2 .section-head{background:var(--blue)}.s2 .num{color:var(--blue-dark)}
+.s3 .section-head{background:var(--green)}.s3 .num{color:var(--green-dark)}
+.s4 .section-head{background:var(--purple)}.s4 .num{color:var(--purple-dark)}
+.prompts{padding:8px 16px 16px;display:grid;gap:10px}
+.prompt{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid #edf0f4;border-radius:13px;padding:12px 13px;background:#fff}
+.prompt p{margin:0;font-size:15px}
+.prompt .tag{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:3px}
+.copy{border:1px solid #d8dee8;background:#f8fafc;color:#334155;border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
+.copy:hover{background:#edf3fa;border-color:#aabbd1}
+.copy.done{background:#e4f5e8;color:#26713c;border-color:#b7dfc0}
+.shared{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:20px 0}
+.shared h2{margin:0 0 8px;font-size:20px}
+.shared .prompt{background:#fffaf0}
+footer{text-align:center;color:#788395;font-size:13px;padding:10px}
+@media(max-width:600px){
+ .prompt{grid-template-columns:1fr}
+ .copy{width:100%}
+ .section-head{padding:14px}
+ .section-head h2{font-size:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">寫作小幫手・AI提問練習</div>
+  <h1>🌱 在失敗中成長</h1>
+  <p>不知道怎麼寫時，選擇適合的問題，按下「複製問題」，再貼到因材網 e度或其他 AI 對話框。</p>
+</header>
+<main>
+  <div class="toolbar">
+    <div class="tip">💡 小提醒：一次問一個問題，先想一想，再請 AI 給你提示。</div>
+    <button class="copy-all" onclick="copyAll()">複製本頁所有問題</button>
+  </div>
+
+  <section class="shared">
+    <h2>🧑‍🏫 開始前：先告訴 AI 怎麼幫助我</h2>
+    <div class="prompt">
+      <div><span class="tag">共同提示詞</span><p class="question">你現在是一位國小五年級的作文引導老師。我要寫一篇題目為「在失敗中成長」的四段式議論文。請使用五年級學生能理解的簡單語言，一次只引導我完成一個段落。當我不知道怎麼寫時，請先用問題引導我思考，並提供句型、詞語和寫作架構。不要直接幫我寫完整作文或整段答案。當我回答後，請幫我整理想法，告訴我下一步可以怎麼寫；如果我的想法不清楚，請繼續問我問題。你的任務是幫助我學會寫作文，而不是替我完成作文。</p></div>
+      <button class="copy" onclick="copyText(this)">複製問題</button>
+    </div>
+  </section>
+
+  <section class="section s1">
+    <div class="section-head"><div class="num">01</div><div><h2>第一段｜提出論點</h2><p>引入主題，說明自己的觀點：失敗也能讓人成長。</p></div></div>
+    <div class="prompts">
+      <div class="prompt"><div><span class="tag">不知道如何開頭</span><p class="question">我是一位國小五年級學生，我要寫一篇議論文，題目是「在失敗中成長」。請問議論文第一段應該寫什麼？請用簡單的問題引導我思考，不要直接幫我寫答案。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+      <div class="prompt"><div><span class="tag">不知道如何提出觀點</span><p class="question">我想表達「失敗也能讓人成長」這個想法，請教我如何把自己的觀點寫成一句有說服力的論點，並提供三種五年級學生可以參考的句型。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+      <div class="prompt"><div><span class="tag">不知道如何引入主題</span><p class="question">請提供我三種不同的開頭方式，分別用「生活經驗」、「提問」和「說明現象」來介紹失敗與成長，讓我選擇一種方式練習寫作。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+    </div>
+  </section>
+
+  <section class="section s2">
+    <div class="section-head"><div class="num">02</div><div><h2>第二段｜論據一：失敗讓我們學會堅持</h2><p>提出第一個理由，運用名人事例支持論點。</p></div></div>
+    <div class="prompts">
+      <div class="prompt"><div><span class="tag">不懂什麼是論據</span><p class="question">議論文中的「論據」是什麼？請用國小五年級學生聽得懂的方式解釋，並舉一個簡單的例子。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+      <div class="prompt"><div><span class="tag">不知道如何介紹名人事例</span><p class="question">我想用江振誠的故事當作論據，請引導我思考：他遇到什麼困難？他如何面對困難？他從過程中學到了什麼？請用問題一步一步引導我整理。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+      <div class="prompt"><div><span class="tag">不知道如何連結論點</span><p class="question">我這一段想表達「失敗讓我們學會堅持」，請教我如何在介紹完名人事例後，寫出自己的想法，讓讀者知道這個故事為什麼能證明我的論點。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+      <div class="prompt"><div><span class="tag">不知道如何安排段落</span><p class="question">請提供我第二段的五句寫作架構，每一句告訴我應該寫什麼，並提供適合五年級學生使用的句型，但不要直接幫我完成整段作文。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+    </div>
+  </section>
+
+  <section class="section s3">
+    <div class="section-head"><div class="num">03</div><div><h2>第三段｜論據二：失敗讓我們學會勇敢嘗試</h2><p>提出不同於第二段的理由，再用另一個事例說明。</p></div></div>
+    <div class="prompts">
+      <div class="prompt"><div><span class="tag">想不到第二個理由</span><p class="question">第一個理由是「失敗讓我們學會堅持」，請再提供我三個不同的理由，說明失敗還能帶給我們哪些成長。請不要和第一個理由重複。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+      <div class="prompt"><div><span class="tag">不知道如何選擇名人</span><p class="question">我要寫「失敗讓我們學會勇敢嘗試」，請介紹適合當作論據的名人事例，並說明他們遇到的困難、如何面對，以及最後學到什麼。請用五年級學生能理解的文字。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+      <div class="prompt"><div><span class="tag">不知道如何寫出啟發</span><p class="question">我已經寫完名人的故事，但是不知道如何接著寫自己的想法。請教我使用「從這個例子，我們可以知道……」、「這讓我明白……」等句型，將名人事例和論點連結起來。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+      <div class="prompt"><div><span class="tag">不知道如何安排段落</span><p class="question">請提供我第三段的五句寫作架構，每一句告訴我應該寫什麼，並提供適合五年級學生使用的句型，但不要直接幫我完成整段作文。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+    </div>
+  </section>
+
+  <section class="section s4">
+    <div class="section-head"><div class="num">04</div><div><h2>第四段｜重申論點：總結與期許</h2><p>整理前面兩個理由，再次強調自己的觀點。</p></div></div>
+    <div class="prompts">
+      <div class="prompt"><div><span class="tag">不知道如何結尾</span><p class="question">議論文最後一段的「重申論點」是什麼意思？請用簡單的例子說明，並告訴我如何讓文章有完整的結尾。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+      <div class="prompt"><div><span class="tag">不知道如何總結理由</span><p class="question">我的文章主要寫了兩個理由：第一，失敗讓我們學會堅持；第二，失敗讓我們學會勇敢嘗試。請教我如何將這兩個理由整理成結尾，不要只是重複前面的句子。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+      <div class="prompt"><div><span class="tag">不知道如何寫出有力量的結尾</span><p class="question">請提供我三種適合「在失敗中成長」這篇作文的結尾句型，可以使用鼓勵、期許或名言的方式，讓文章有力量地結束。</p></div><button class="copy" onclick="copyText(this)">複製問題</button></div>
+    </div>
+  </section>
+  <footer>🌱 每一次提問，都是向前一步；每一次嘗試，都是成長的開始。</footer>
+</main>
+<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#263957;color:white;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none">已複製！可以貼到 AI 對話框了</div>
+<script>
+let toastTimer;
+function showToast(message){
+ const t=document.getElementById('toast');t.textContent=message;t.style.opacity='1';
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.opacity='0',1800);
+}
+async function writeClipboard(text){
+ try{await navigator.clipboard.writeText(text);return true;}
+ catch(e){
+  const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';
+  document.body.appendChild(area);area.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(err){}
+  area.remove();return ok;
+ }
+}
+async function copyText(button){
+ const p=button.parentElement.querySelector('.question');
+ const ok=await writeClipboard(p.innerText.trim());
+ if(ok){const old=button.textContent;button.textContent='✓ 已複製';button.classList.add('done');showToast('已複製！可以貼到 AI 對話框了');
+ setTimeout(()=>{button.textContent=old;button.classList.remove('done')},1500);}
+ else{showToast('複製未成功，請選取文字後手動複製');}
+}
+async function copyAll(){
+ const questions=[...document.querySelectorAll('.question')].map((p,i)=>(i+1)+'. '+p.innerText.trim());
+ const ok=await writeClipboard(questions.join('\n\n'));
+ showToast(ok?'本頁所有問題已複製！':'複製未成功，請逐題複製');
+}
+</script>
+</body>
+</html>
